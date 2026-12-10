@@ -437,6 +437,21 @@
       color: var(--on-surface);
     }
 
+    .status-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-xs);
+      max-width: 100%;
+    }
+
+    .refresh-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: right;
+      line-height: 1.4;
+    }
+
     .identity-meta-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -721,6 +736,12 @@
       .identity-meta-grid {
         grid-template-columns: minmax(0, 1fr);
       }
+      .status-col {
+        align-items: flex-start;
+      }
+      .refresh-hint {
+        text-align: left;
+      }
       .week-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -741,12 +762,12 @@
     <header class="site-header">
       <div class="meta-strip">
         <span class="label-mono label-ascii">115-1 ACADEMIC YEAR · THU 1–2</span>
-        <span class="tag-pill">統計區間：9/17 至 12/3</span>
+        <span class="tag-pill">統計區間：9/17 至 12/10</span>
         <span class="tag-pill tag-neutral">單筆學號隱私查詢</span>
       </div>
       <h1 class="headline">GAI與創意應用 <strong>個人平時加分查詢系統</strong></h1>
       <p class="header-subtitle">
-        輸入個人學號即可查詢對應之班級、姓名、9/17 至 12/3 期間加分明細與目前總小計。為避免全班成績公開曝光，本系統僅供單筆學號精確查詢。
+        輸入個人學號即可查詢對應之班級、姓名、9/17 至 12/10 期間加分明細與目前總小計。為避免全班成績公開曝光，本系統僅供單筆學號精確查詢。
       </p>
     </header>
 
@@ -815,7 +836,7 @@
         <div class="layer guide-step">
           <span class="step-num">02 / BREAKDOWN</span>
           <strong>檢視各次加分與總小計</strong>
-          <span class="label-mono">畫面將顯示您的班級、姓名、9/17 至 12/3 各次實際加分日期與分數，以及目前加分總小計。</span>
+          <span class="label-mono">畫面將顯示您的班級、姓名、9/17 至 12/10 各次實際加分日期與分數，以及目前加分總小計。</span>
         </div>
         <div class="layer guide-step">
           <span class="step-num">03 / PRIVACY</span>
@@ -836,7 +857,10 @@
               <span class="label-mono label-ascii">STUDENT PROFILE · 個人資料</span>
               <h2 class="student-name" id="res-name">—</h2>
             </div>
-            <span class="tag-pill" id="res-status-tag">已核對截至 12/3</span>
+            <div class="status-col">
+              <span class="tag-pill" id="res-status-tag">已核對截至 12/10</span>
+              <span class="refresh-hint">如果看到的不是最新資料，請重新整理頁面</span>
+            </div>
           </div>
 
           <div class="identity-meta-grid">
@@ -850,7 +874,7 @@
             </div>
             <div class="meta-item">
               <span class="label-mono">統計週期</span>
-              <span class="meta-val">9/17–12/3</span>
+              <span class="meta-val">9/17–12/10</span>
             </div>
           </div>
         </div>
@@ -876,7 +900,7 @@
           <div class="section-head">
             <div>
               <h2 class="section-title" id="table-heading">加分明細清單</h2>
-              <span class="label-mono">依 115-1 截至 12/3 統計表排序</span>
+              <span class="label-mono">依 115-1 截至 12/10 統計表排序</span>
             </div>
           </div>
 
@@ -894,7 +918,7 @@
               </tbody>
               <tfoot>
                 <tr>
-                  <td>加分總小計（9/17–12/3）</td>
+                  <td>加分總小計（9/17–12/10）</td>
                   <td class="num" id="tfoot-count">—</td>
                   <td class="num" id="tfoot-total">0 分</td>
                 </tr>
@@ -926,7 +950,7 @@
       <div class="section-head">
         <div>
           <h2 class="section-title" id="schedule-heading">115-1 學期週次與統計範圍參考</h2>
-          <span class="label-mono">依課程統計表標註（9/17–12/3 已統計；12/10–1/14 尚未統計）</span>
+          <span class="label-mono">依課程統計表標註（9/17–12/10 已統計；12/17–1/14 尚未統計）</span>
         </div>
       </div>
 
@@ -937,7 +961,7 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-      <span>資料來源：《115-1_GAI與創意應用_週四12_平時分數加分統計至1203》課程統計表</span>
+      <span>資料來源：《115-1_GAI與創意應用_週四12_平時分數加分統計至1210》課程統計表</span>
       <span>如有分數疑義，請核對 Tronclass 歷次加分公告並請聯繫老師更正(line ID：yangws99)</span>
     </footer>
   </div>
@@ -946,34 +970,34 @@
 
   <script>
     const STUDENTS = [
-      { id: `1121402036`, cls: `日四技企四２`, name: `陳詳霖`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`], entries: [1, 1, 0.5, 3.5, 3, 4, 2.5, 1.5, 1.5, 1.5], total: 20 },
+      { id: `1121402036`, cls: `日四技企四２`, name: `陳詳霖`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`, `12/10`], entries: [1, 1, 0.5, 3.5, 3, 4, 2.5, 1.5, 1.5, 1.5, 1], total: 21 },
       { id: `1121410044`, cls: `日四技資科應四１`, name: `張祐維`, dates: [`10/1`, `10/8`, `10/15`, `10/22`, `11/26`, `12/3`], entries: [0.5, 3, 0.5, 2, 0.5, 0.5], total: 7 },
-      { id: `1121410908`, cls: `日四技資科應四１`, name: `馬煜傑`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`], entries: [1, 1, 0.5, 3.5, 3, 3, 2.5, 1, 1, 1.5], total: 18 },
-      { id: `1131404914`, cls: `日四技觀光三１`, name: `陳奕豪`, dates: [`9/17`, `9/24`, `10/8`, `10/15`, `10/22`, `10/29`, `12/3`], entries: [0.5, 0.5, 3, 0.5, 2, 1.5, 1], total: 9 },
+      { id: `1121410908`, cls: `日四技資科應四１`, name: `馬煜傑`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`, `12/10`], entries: [1, 1, 0.5, 3.5, 3, 3, 2.5, 1, 1, 1.5, 1], total: 19 },
+      { id: `1131404914`, cls: `日四技觀光三１`, name: `陳奕豪`, dates: [`9/17`, `9/24`, `10/8`, `10/15`, `10/22`, `10/29`, `12/3`, `12/10`], entries: [0.5, 0.5, 3, 0.5, 2, 1.5, 1, 1], total: 10 },
       { id: `1131408921`, cls: `日四技餐三３`, name: `劉 宇`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `11/5`, `11/19`, `11/26`], entries: [0.5, 0.5, 0.5, 3.5, 2.5, 2, 0.5, 1, 0.5], total: 11.5 },
       { id: `1151410001`, cls: `日四技資科應一１`, name: `劉俊銘`, dates: [], entries: [], total: 0 },
-      { id: `1151410002`, cls: `日四技資科應一１`, name: `楊信昕`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `11/26`, `12/3`], entries: [0.5, 0.5, 0.5, 3.5, 2, 3, 2.5, 1.5, 1.5, 0.5, 2], total: 18 },
-      { id: `1151410003`, cls: `日四技資科應一１`, name: `張士倫`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `11/26`, `12/3`], entries: [0.5, 1, 0.5, 3.5, 3, 4, 1.5, 1.5, 1, 0.5, 2], total: 19 },
-      { id: `1151410004`, cls: `日四技資科應一１`, name: `楊思芳`, dates: [`10/8`, `10/15`, `10/22`, `11/5`, `11/19`, `12/3`], entries: [3, 1, 2, 1, 0.5, 1.5], total: 9 },
-      { id: `1151410005`, cls: `日四技資科應一１`, name: `李 祥`, dates: [`9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `11/5`, `12/3`], entries: [1, 0.5, 3, 2, 3, 0.5, 2], total: 12 },
-      { id: `1151410006`, cls: `日四技資科應一１`, name: `金露露`, dates: [`10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`], entries: [3.5, 1, 2, 2, 1, 0.5, 1.5], total: 11.5 },
-      { id: `1151410007`, cls: `日四技資科應一１`, name: `鮑家琦`, dates: [`10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `12/3`], entries: [3, 1, 2, 1.5, 1, 1], total: 9.5 },
-      { id: `1151410008`, cls: `日四技資科應一１`, name: `程美春`, dates: [`10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `12/3`], entries: [4, 1, 2, 2, 1, 0.5], total: 10.5 },
+      { id: `1151410002`, cls: `日四技資科應一１`, name: `楊信昕`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `11/26`, `12/3`, `12/10`], entries: [0.5, 0.5, 0.5, 3.5, 2, 3, 2.5, 1.5, 1.5, 0.5, 2, 1], total: 19 },
+      { id: `1151410003`, cls: `日四技資科應一１`, name: `張士倫`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `11/26`, `12/3`, `12/10`], entries: [0.5, 1, 0.5, 3.5, 3, 4, 1.5, 1.5, 1, 0.5, 2, 1.5], total: 20.5 },
+      { id: `1151410004`, cls: `日四技資科應一１`, name: `楊思芳`, dates: [`10/8`, `10/15`, `10/22`, `11/5`, `11/19`, `12/3`, `12/10`], entries: [3, 1, 2, 1, 0.5, 1.5, 1], total: 10 },
+      { id: `1151410005`, cls: `日四技資科應一１`, name: `李 祥`, dates: [`9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `11/5`, `12/3`, `12/10`], entries: [1, 0.5, 3, 2, 3, 0.5, 2, 1.5], total: 13.5 },
+      { id: `1151410006`, cls: `日四技資科應一１`, name: `金露露`, dates: [`10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`, `12/10`], entries: [3.5, 1, 2, 2, 1, 0.5, 1.5, 1], total: 12.5 },
+      { id: `1151410007`, cls: `日四技資科應一１`, name: `鮑家琦`, dates: [`10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `12/3`, `12/10`], entries: [3, 1, 2, 1.5, 1, 1, 1], total: 10.5 },
+      { id: `1151410008`, cls: `日四技資科應一１`, name: `程美春`, dates: [`10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `12/3`, `12/10`], entries: [4, 1, 2, 2, 1, 0.5, 1], total: 11.5 },
       { id: `1151410009`, cls: `日四技資科應一１`, name: `張宇翔`, dates: [], entries: [], total: 0 },
       { id: `1151410010`, cls: `日四技資科應一１`, name: `陳家彦`, dates: [`9/17`], entries: [0.5], total: 0.5 },
       { id: `1151410011`, cls: `日四技資科應一１`, name: `陳安義`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`], entries: [1, 1, 0.5, 3, 0.5, 2], total: 8 },
       { id: `1151410012`, cls: `日四技資科應一１`, name: `簡翊諺`, dates: [`9/17`, `10/8`, `10/15`, `10/22`, `11/5`, `11/19`, `12/3`], entries: [0.5, 3, 2, 0.5, 0.5, 0.5, 1], total: 8 },
-      { id: `1151410013`, cls: `日四技資科應一１`, name: `李流雲`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`], entries: [1, 1, 0.5, 3, 0.5, 4, 2, 1.5, 1.5, 1], total: 16 },
+      { id: `1151410013`, cls: `日四技資科應一１`, name: `李流雲`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`, `12/10`], entries: [1, 1, 0.5, 3, 0.5, 4, 2, 1.5, 1.5, 1, 1], total: 17 },
       { id: `1151410014`, cls: `日四技資科應一１`, name: `賴豪廷`, dates: [`9/24`, `10/8`, `10/15`, `11/19`, `12/3`], entries: [0.5, 3, 0.5, 0.5, 1.5], total: 6 },
-      { id: `1151410016`, cls: `日四技資科應一１`, name: `陳威宇`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `11/26`, `12/3`], entries: [0.5, 1, 0.5, 3.5, 2.5, 4, 2, 1.5, 1, 0.5, 1.5], total: 18.5 },
-      { id: `1151410017`, cls: `日四技資科應一１`, name: `楊舜安`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`], entries: [1, 1, 0.5, 3.5, 2, 3, 2, 1.5, 1, 2], total: 17.5 },
-      { id: `1151410019`, cls: `日四技資科應一１`, name: `石家誠`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `11/26`, `12/3`], entries: [1, 1, 0.5, 3.5, 1.5, 2, 0.5, 1.5, 0.5, 0.5, 1.5], total: 14 },
-      { id: `1151410021`, cls: `日四技資科應一１`, name: `胡宸瑋`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `11/26`, `12/3`], entries: [1, 1, 0.5, 3.5, 1.5, 4, 2, 1.5, 1.5, 0.5, 1], total: 18 },
+      { id: `1151410016`, cls: `日四技資科應一１`, name: `陳威宇`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `11/26`, `12/3`, `12/10`], entries: [0.5, 1, 0.5, 3.5, 2.5, 4, 2, 1.5, 1, 0.5, 1.5, 0.5], total: 19 },
+      { id: `1151410017`, cls: `日四技資科應一１`, name: `楊舜安`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`, `12/10`], entries: [1, 1, 0.5, 3.5, 2, 3, 2, 1.5, 1, 2, 1], total: 18.5 },
+      { id: `1151410019`, cls: `日四技資科應一１`, name: `石家誠`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `11/26`, `12/3`, `12/10`], entries: [1, 1, 0.5, 3.5, 1.5, 2, 0.5, 1.5, 0.5, 0.5, 1.5, 0.5], total: 14.5 },
+      { id: `1151410021`, cls: `日四技資科應一１`, name: `胡宸瑋`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `11/26`, `12/3`, `12/10`], entries: [1, 1, 0.5, 3.5, 1.5, 4, 2, 1.5, 1.5, 0.5, 1, 1], total: 19 },
       { id: `1151410022`, cls: `日四技資科應一１`, name: `羅鎧馨`, dates: [], entries: [], total: 0 },
       { id: `1151410023`, cls: `日四技資科應一１`, name: `林緯濬`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`], entries: [0.5, 1, 0.5, 3.5, 2, 3, 1.5, 1.5], total: 13.5 },
-      { id: `1151410032`, cls: `日四技資科應一１`, name: `張宸嘉`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `12/3`], entries: [1, 1, 0.5, 3, 2.5, 2, 1, 1.5, 1.5], total: 14 },
-      { id: `1151410035`, cls: `日四技資科應一１`, name: `阮文山`, dates: [`10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`], entries: [0.5, 3, 1.5, 1, 1.5, 1], total: 8.5 },
-      { id: `1151410036`, cls: `日四技資科應一１`, name: `裴氏垂玲`, dates: [`10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`], entries: [0.5, 3, 1.5, 4, 2, 1, 1.5, 1.5], total: 15 }
+      { id: `1151410032`, cls: `日四技資科應一１`, name: `張宸嘉`, dates: [`9/17`, `9/24`, `10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `12/3`, `12/10`], entries: [1, 1, 0.5, 3, 2.5, 2, 1, 1.5, 1.5, 1], total: 15 },
+      { id: `1151410035`, cls: `日四技資科應一１`, name: `阮文山`, dates: [`10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`, `12/10`], entries: [0.5, 3, 1.5, 1, 1.5, 1, 1], total: 9.5 },
+      { id: `1151410036`, cls: `日四技資科應一１`, name: `裴氏垂玲`, dates: [`10/1`, `10/8`, `10/15`, `10/22`, `10/29`, `11/5`, `11/19`, `12/3`, `12/10`], entries: [0.5, 3, 1.5, 4, 2, 1, 1.5, 1.5, 1], total: 16 }
     ];
 
     const SEMESTER_WEEKS = [
@@ -988,8 +1012,8 @@
       { date: `11/12`, status: `holiday`, note: `期中考` },
       { date: `11/19`, status: `counted`, note: `已納入統計` },
       { date: `11/26`, status: `counted`, note: `已納入統計` },
-      { date: `12/3`, status: `counted`, note: `本次統計截止` },
-      { date: `12/10`, status: `upcoming`, note: `尚未統計` },
+      { date: `12/3`, status: `counted`, note: `已納入統計` },
+      { date: `12/10`, status: `counted`, note: `本次統計截止` },
       { date: `12/17`, status: `upcoming`, note: `尚未統計` },
       { date: `12/24`, status: `upcoming`, note: `尚未統計` },
       { date: `12/31`, status: `upcoming`, note: `尚未統計` },
@@ -1170,11 +1194,11 @@
 
       const count = student.entries.length;
       if (statusTag) {
-        statusTag.textContent = count > 0 ? `已核對截至 12/3` : `目前尚無加分紀錄`;
+        statusTag.textContent = count > 0 ? `已核對截至 12/10` : `目前尚無加分紀錄`;
         statusTag.className = count > 0 ? `tag-pill` : `tag-pill tag-neutral`;
       }
       if (captionEl) {
-        captionEl.textContent = `共 ${count} 次加分紀錄（統計區間 9/17–12/3）`;
+        captionEl.textContent = `共 ${count} 次加分紀錄（統計區間 9/17–12/10）`;
       }
 
       if (tfootCount) tfootCount.textContent = `共 ${count} 筆`;
@@ -1190,7 +1214,7 @@
       if (student.entries.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="3">截至 12/3 尚無加分紀錄（小計為 0 分）</td>
+            <td colspan="3">截至 12/10 尚無加分紀錄（小計為 0 分）</td>
           </tr>
         `;
         return;
@@ -1218,7 +1242,7 @@
       const detailText = s.entries.length > 0
         ? s.entries.map(function (v, idx) { return `${entryDate(s, idx)} ${formatSigned(v)}`; }).join(`、`)
         : `尚無加分紀錄`;
-      const text = `【GAI與創意應用(週四12) 平時加分查詢】\n班級：${s.cls}\n學號：${s.id}\n姓名：${s.name}\n統計區間：9/17 至 12/3\n加分明細：${detailText}\n加分總小計：${formatScore(s.total)} 分`;
+      const text = `【GAI與創意應用(週四12) 平時加分查詢】\n班級：${s.cls}\n學號：${s.id}\n姓名：${s.name}\n統計區間：9/17 至 12/10\n加分明細：${detailText}\n加分總小計：${formatScore(s.total)} 分`;
 
       const feedbackEl = document.getElementById(`action-feedback`);
       if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
@@ -1247,7 +1271,7 @@
       }
       lines.push(`${s.cls},${s.id},${s.name},總小計,,${formatScore(s.total)}`);
       const csvContent = `\uFEFF` + lines.join(`\n`);
-      const filename = `平時加分明細_${s.id}_1203.csv`;
+      const filename = `平時加分明細_${s.id}_1210.csv`;
 
       if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
         window.notebookAppApi.triggerFileDownload({
